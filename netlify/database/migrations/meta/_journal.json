@@ -8,6 +8,13 @@
       "when": 1797771090176,
       "tag": "0000_init_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797781669566,
+      "tag": "0001_remove_deploy_test_rows",
+      "breakpoints": true
     }
   ]
 }
