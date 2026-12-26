@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container-x">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Logo size={34} />
+            <Logo size={38} />
             <p className="text-muted mt-6 max-w-sm leading-relaxed">{site.shortDescription}</p>
             <div className="mt-8 space-y-2 text-sm">
               <a href={`mailto:${site.contact.email}`} className="u-link block text-[color:var(--fg)]">

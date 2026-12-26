@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 /**
- * Page transition: a lime sweep plus a soft rise of the incoming page.
+ * Page transition: a cyan → blue → orange sweep plus a soft rise of the incoming page.
  *
  * The DOM structure is identical for every visitor so server and client
  * markup always match. Reduced motion is handled with CSS (the sweep is
@@ -16,7 +16,7 @@ export default function Template({ children }: { children: ReactNode }) {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 z-[85] h-[3px] origin-left bg-lime motion-reduce:hidden"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[85] h-[3px] origin-left bg-[linear-gradient(90deg,#22e7ff,#1747ff_55%,#ff5a1f)] motion-reduce:hidden"
         initial={{ scaleX: 0, opacity: 1 }}
         animate={{ scaleX: 1, opacity: 0 }}
         transition={

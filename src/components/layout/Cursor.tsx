@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-/** Subtle lime cursor follower — desktop / fine pointers only. */
+/** Subtle accent cursor follower — desktop / fine pointers only. */
 export function Cursor() {
   const ring = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);

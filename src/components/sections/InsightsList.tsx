@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/format";
 export function PostCard({ post }: { post: Post }) {
   return (
     <Link href={`/insights/${post.slug}`} className="group block">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
+      <div className="brand-duotone relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
         <Image
           src={post.image}
           alt=""
@@ -18,7 +18,7 @@ export function PostCard({ post }: { post: Post }) {
           sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
           className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105"
         />
-        <span className="absolute top-4 left-4 rounded-full bg-forest/80 px-3 py-1 text-xs font-medium text-lime backdrop-blur">{post.category}</span>
+        <span className="absolute top-4 left-4 z-10 rounded-full bg-ink/80 px-3 py-1 text-xs font-medium text-cyan backdrop-blur">{post.category}</span>
       </div>
       <p className="text-faint mt-5 text-sm">
         {formatDate(post.date)} · {post.readTime}
@@ -49,7 +49,7 @@ export function InsightsList({ posts }: { posts: Post[] }) {
               role="tab"
               aria-selected={cat === c}
               onClick={() => setCat(c)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${cat === c ? "bg-lime text-forest" : "surface hover:border-[color:var(--accent)]"}`}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${cat === c ? "bg-cyan text-ink" : "surface hover:border-[color:var(--accent)]"}`}
             >
               {c}
             </button>

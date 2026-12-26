@@ -36,16 +36,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F8EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1407" },
-  ],
+  themeColor: "#05081C",
   width: "device-width",
   initialScale: 1,
 };
 
-/** Sets the display mode before first paint to avoid a theme flash. */
-const modeScript = `(function(){try{var m=localStorage.getItem("eliano-mode");if(m!=="dark"&&m!=="light"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}var d=document.documentElement;d.dataset.mode=m;var v=m==="dark"?["#0A1407","#F0F5E4","#C2E15C","dark"]:["#F6F8EE","#122206","#4E6B15","light"];d.style.setProperty("--bg",v[0]);d.style.setProperty("--fg",v[1]);d.style.setProperty("--accent",v[2]);d.style.colorScheme=v[3];}catch(e){}})();`;
+/** Sets the display mode before first paint. Every page opens on a dark hero,
+ *  so the unified :root tokens match that first section until ScrollTheme runs. */
+const modeScript = `(function(){try{var m=localStorage.getItem("eliano-mode");if(m!=="dark"&&m!=="light"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;}catch(e){}})();`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -58,7 +56,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="paper" data-mode="light" suppressHydrationWarning>
+    <html lang="en" data-theme="inverse" data-mode="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>

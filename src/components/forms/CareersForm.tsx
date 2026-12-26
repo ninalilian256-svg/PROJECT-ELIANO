@@ -122,7 +122,7 @@ export function CareersForm({ defaultRole = "" }: { defaultRole?: string }) {
         </div>
       </Field>
       <label className="text-muted flex items-start gap-3 text-sm">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[#B8D94A]" />
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-[color:var(--accent)]" />
         <span>
           I agree that ELIANO may store my application data for recruitment purposes as described in the{" "}
           <Link href="/privacy" className="text-accent underline underline-offset-2">

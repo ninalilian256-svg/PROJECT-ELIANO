@@ -40,10 +40,22 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <Reveal variant="clip">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
+            <div className="brand-duotone relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
               <Parallax speed={0.15} className="absolute -inset-y-[12%] inset-x-0">
-                <Image src="/images/about-studio.jpg" alt="Minimal studio workspace with warm lime light" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+                <Image
+                  src="/images/about-studio.jpg"
+                  alt="Abstract studio composition in ELIANO electronic blue, cyan and orange"
+                  fill
+                  sizes="(min-width:1024px) 50vw, 100vw"
+                  loading="eager"
+                  className="object-cover"
+                />
               </Parallax>
+              <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
+              <div className="absolute inset-x-5 bottom-5 z-10 flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-ink/70 px-5 py-3 text-ice backdrop-blur-md">
+                <span className="font-mono text-[0.65rem] tracking-[0.2em] text-ice uppercase">ELIANO Studio</span>
+                <span className="font-mono text-[0.65rem] tracking-[0.2em] text-cyan uppercase">Design × Engineering</span>
+              </div>
             </div>
           </Reveal>
         </div>

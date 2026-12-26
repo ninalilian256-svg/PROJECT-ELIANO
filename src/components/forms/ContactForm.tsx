@@ -192,7 +192,7 @@ export function ContactForm() {
               if (errors.consent) setErrors((x) => ({ ...x, consent: "" }));
             }}
             aria-invalid={!!errors.consent || undefined}
-            className="mt-1 h-4 w-4 accent-[#B8D94A]"
+            className="mt-1 h-4 w-4 accent-[color:var(--accent)]"
           />
           <span className="text-muted leading-relaxed">
             I agree that ELIANO may store and process the information above to respond to my inquiry, as described in the{" "}

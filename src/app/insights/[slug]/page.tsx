@@ -71,7 +71,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <section data-bg="inverse" className="pb-10">
         <div className="container-x">
           <Reveal variant="clip">
-            <div className="relative aspect-[21/9] overflow-hidden rounded-[2.5rem]">
+            <div className="brand-duotone relative aspect-[21/9] overflow-hidden rounded-[2.5rem]">
               <Image src={post.image} alt="" fill priority sizes="100vw" className="object-cover" />
             </div>
           </Reveal>

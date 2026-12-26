@@ -76,27 +76,27 @@ export function CookieConsent() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-3 bottom-3 left-3 z-[70] max-w-md rounded-3xl border border-white/10 bg-forest/90 p-6 text-cream shadow-2xl backdrop-blur-xl sm:left-auto sm:right-6 sm:bottom-6"
+            className="fixed right-3 bottom-3 left-3 z-[70] max-w-md rounded-3xl border border-white/10 bg-ink/90 p-6 text-ice shadow-2xl backdrop-blur-xl sm:left-auto sm:right-6 sm:bottom-6"
           >
             <div className="flex items-start gap-3">
-              <Cookie className="mt-0.5 shrink-0 text-lime" size={20} />
-              <p className="text-sm leading-relaxed text-cream/75">
+              <Cookie className="mt-0.5 shrink-0 text-cyan" size={20} />
+              <p className="text-sm leading-relaxed text-ice/75">
                 We use essential storage to run this site. Optional analytics or marketing cookies are only used with your
                 consent. Read our{" "}
-                <Link href="/cookies" className="text-lime underline underline-offset-2">
+                <Link href="/cookies" className="text-cyan underline underline-offset-2">
                   Cookie Policy
                 </Link>
                 .
               </p>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button onClick={() => save(true, true)} className="rounded-full bg-lime px-4 py-2 text-sm font-medium text-forest">
+              <button onClick={() => save(true, true)} className="rounded-full bg-cyan px-4 py-2 text-sm font-medium text-ink">
                 Accept all
               </button>
               <button onClick={() => save(false, false)} className="rounded-full border border-white/15 px-4 py-2 text-sm">
                 Essential only
               </button>
-              <button onClick={() => setModal(true)} className="rounded-full px-3 py-2 text-sm text-cream/70 underline-offset-2 hover:underline">
+              <button onClick={() => setModal(true)} className="rounded-full px-3 py-2 text-sm text-ice/70 underline-offset-2 hover:underline">
                 Customise
               </button>
             </div>
@@ -121,7 +121,7 @@ export function CookieConsent() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg rounded-[2rem] border border-white/10 bg-forest p-8 text-cream"
+              className="w-full max-w-lg rounded-[2rem] border border-white/10 bg-ink p-8 text-ice"
             >
               <div className="flex items-center justify-between">
                 <h2 id="cookie-title" className="display text-2xl">
@@ -137,7 +137,7 @@ export function CookieConsent() {
                 <Toggle label="Marketing" desc="Used to measure campaigns. Not active unless enabled." checked={marketing} onChange={setMarketing} />
               </div>
               <div className="mt-8 flex flex-wrap gap-2">
-                <button onClick={() => save(analytics, marketing)} className="rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-forest">
+                <button onClick={() => save(analytics, marketing)} className="rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-ink">
                   Save preferences
                 </button>
                 <button onClick={() => save(false, false)} className="rounded-full border border-white/15 px-5 py-2.5 text-sm">
@@ -169,7 +169,7 @@ function Toggle({
     <label className={`flex items-start justify-between gap-4 rounded-2xl border border-white/10 p-4 ${disabled ? "opacity-70" : "cursor-pointer"}`}>
       <span>
         <span className="block font-medium">{label}</span>
-        <span className="mt-1 block text-sm text-cream/60">{desc}</span>
+        <span className="mt-1 block text-sm text-ice/60">{desc}</span>
       </span>
       <input
         type="checkbox"
@@ -181,9 +181,9 @@ function Toggle({
       />
       <span
         aria-hidden
-        className={`relative mt-1 h-6 w-11 shrink-0 rounded-full transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-lime ${checked ? "bg-lime" : "bg-white/15"}`}
+        className={`relative mt-1 h-6 w-11 shrink-0 rounded-full transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-cyan ${checked ? "bg-cyan" : "bg-white/15"}`}
       >
-        <span className={`absolute top-1 h-4 w-4 rounded-full bg-forest transition-all ${checked ? "left-6" : "left-1 bg-cream"}`} />
+        <span className={`absolute top-1 h-4 w-4 rounded-full bg-ink transition-all ${checked ? "left-6" : "left-1 bg-ice"}`} />
       </span>
     </label>
   );

@@ -5,23 +5,23 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 /**
  * Four section variants ("themes"), mapped differently per display mode.
- * - paper:   default surface (cream in light mode, near-black forest in dark)
- * - sky:     supporting surface (sky tint in light, deep petrol in dark)
- * - inverse: deep forest in BOTH modes — keeps hero/3D scenes premium
- * - accent:  lime CTA moment in both modes
+ * - paper:   light/primary surface (ice in light mode, near-black navy in dark)
+ * - sky:     supporting surface (frost cyan in light, deep blue in dark)
+ * - inverse: deep navy in BOTH modes — heroes, work sections and footer
+ * - accent:  signal-orange CTA moment in both modes
  */
 const MODES = {
   light: {
-    paper: { bg: "#F6F8EE", fg: "#122206", accent: "#4E6B15", scheme: "light" },
-    sky: { bg: "#DFEEF4", fg: "#122206", accent: "#4E6B15", scheme: "light" },
-    inverse: { bg: "#122906", fg: "#F6F8EE", accent: "#B8D94A", scheme: "dark" },
-    accent: { bg: "#B8D94A", fg: "#122906", accent: "#122906", scheme: "light" },
+    paper: { bg: "#F4F7FF", fg: "#05081C", accent: "#1747FF", scheme: "light" },
+    sky: { bg: "#E1F4FF", fg: "#05081C", accent: "#0A47D6", scheme: "light" },
+    inverse: { bg: "#05081C", fg: "#EDF5FF", accent: "#22E7FF", scheme: "dark" },
+    accent: { bg: "#FF5A1F", fg: "#05081C", accent: "#05081C", scheme: "light" },
   },
   dark: {
-    paper: { bg: "#0A1407", fg: "#F0F5E4", accent: "#C2E15C", scheme: "dark" },
-    sky: { bg: "#0C2126", fg: "#F0F5E4", accent: "#C2E15C", scheme: "dark" },
-    inverse: { bg: "#122906", fg: "#F6F8EE", accent: "#B8D94A", scheme: "dark" },
-    accent: { bg: "#B8D94A", fg: "#122906", accent: "#122906", scheme: "light" },
+    paper: { bg: "#05081C", fg: "#EDF5FF", accent: "#22E7FF", scheme: "dark" },
+    sky: { bg: "#081138", fg: "#EDF5FF", accent: "#22E7FF", scheme: "dark" },
+    inverse: { bg: "#030616", fg: "#EDF5FF", accent: "#22E7FF", scheme: "dark" },
+    accent: { bg: "#FF5A1F", fg: "#05081C", accent: "#05081C", scheme: "light" },
   },
 } as const;
 

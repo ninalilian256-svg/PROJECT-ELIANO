@@ -29,7 +29,7 @@ export function WorkGallery({ projects }: { projects: Project[] }) {
               role="tab"
               aria-selected={cat === c}
               onClick={() => setCat(c)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${cat === c ? "bg-lime text-forest" : "surface hover:border-[color:var(--accent)]"}`}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${cat === c ? "bg-cyan text-ink" : "surface hover:border-[color:var(--accent)]"}`}
             >
               {c}
             </button>

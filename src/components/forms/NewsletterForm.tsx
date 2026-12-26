@@ -53,14 +53,14 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={state.status === "loading"}
-          className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-forest disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-cyan px-5 py-2.5 text-sm font-medium text-ink disabled:opacity-60"
         >
           {state.status === "loading" && <Loader2 size={14} className="animate-spin" />}
           Subscribe
         </button>
       </div>
       <label className="text-muted mt-4 flex items-start gap-3 text-sm">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[#B8D94A]" />
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-[color:var(--accent)]" />
         <span>
           I agree to receive occasional emails from ELIANO and can unsubscribe at any time. See our{" "}
           <a href="/privacy" className="text-accent underline underline-offset-2">

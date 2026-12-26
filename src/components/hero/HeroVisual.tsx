@@ -25,7 +25,7 @@ function supportsWebGL(): boolean {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Static fallback — gold-gradient mark with orbit rings              */
+/*  Static fallback — electric-blue mark with cyan & orange orbits     */
 /* ------------------------------------------------------------------ */
 
 function StaticSculpture() {
@@ -40,10 +40,15 @@ function StaticSculpture() {
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="hero-ring" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#ffe7a3" />
-              <stop offset="50%" stopColor="#c9973f" />
-              <stop offset="100%" stopColor="#8a5f17" />
+            <linearGradient id="hero-ring-cyan" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#b6f6ff" />
+              <stop offset="50%" stopColor="#22e7ff" />
+              <stop offset="100%" stopColor="#1747ff" />
+            </linearGradient>
+            <linearGradient id="hero-ring-orange" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#ffd0a8" />
+              <stop offset="50%" stopColor="#ff7a45" />
+              <stop offset="100%" stopColor="#ff5a1f" />
             </linearGradient>
           </defs>
           <ellipse
@@ -52,9 +57,9 @@ function StaticSculpture() {
             rx="176"
             ry="124"
             transform="rotate(-22 200 200)"
-            stroke="url(#hero-ring)"
-            strokeWidth="1.8"
-            opacity="0.8"
+            stroke="url(#hero-ring-cyan)"
+            strokeWidth="2"
+            opacity="0.9"
           />
           <ellipse
             cx="200"
@@ -62,28 +67,28 @@ function StaticSculpture() {
             rx="148"
             ry="104"
             transform="rotate(36 200 200)"
-            stroke="url(#hero-ring)"
-            strokeWidth="1"
-            opacity="0.45"
+            stroke="url(#hero-ring-orange)"
+            strokeWidth="1.2"
+            opacity="0.6"
           />
         </svg>
 
-        {/* Gold mark */}
+        {/* Electric mark */}
         <div className="absolute inset-0 flex items-center justify-center">
           <svg
             viewBox="0 0 68 61"
-            className="h-auto w-[60%] drop-shadow-[0_28px_45px_rgba(0,0,0,0.5)]"
+            className="h-auto w-[60%] drop-shadow-[0_28px_55px_rgba(23,71,255,0.55)]"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="hero-gold" x1="0.1" y1="0" x2="0.9" y2="1">
-                <stop offset="0%" stopColor="#fff0bf" />
-                <stop offset="35%" stopColor="#f0c35a" />
-                <stop offset="70%" stopColor="#c9922f" />
-                <stop offset="100%" stopColor="#8a5f17" />
+              <linearGradient id="hero-electric" x1="0.05" y1="0" x2="0.95" y2="1">
+                <stop offset="0%" stopColor="#d4f8ff" />
+                <stop offset="30%" stopColor="#22e7ff" />
+                <stop offset="68%" stopColor="#2563ff" />
+                <stop offset="100%" stopColor="#0a2bd6" />
               </linearGradient>
             </defs>
-            <path d={MAZE_PATH} fill="url(#hero-gold)" />
+            <path d={MAZE_PATH} fill="url(#hero-electric)" />
           </svg>
         </div>
       </div>
@@ -96,7 +101,7 @@ function StaticSculpture() {
 /* ------------------------------------------------------------------ */
 
 /**
- * Interactive gold labyrinth sculpture with an automatic static fallback.
+ * Interactive electric-blue labyrinth sculpture with an automatic static fallback.
  *
  * The 3D scene is only enabled when ALL of these hold:
  * - the viewport is at least 768px wide (small screens get the static mark)

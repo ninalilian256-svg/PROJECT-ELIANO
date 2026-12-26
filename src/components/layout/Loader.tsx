@@ -36,7 +36,7 @@ export function Loader() {
       ref={ref}
       id="eliano-loader"
       aria-hidden
-      className="fixed inset-0 z-[100] grid place-items-center bg-forest text-cream"
+      className="fixed inset-0 z-[100] grid place-items-center bg-ink text-ice"
       style={{ clipPath: "inset(0 0 0% 0)" }}
     >
       <div data-inner className="flex flex-col items-center gap-5">
@@ -44,10 +44,10 @@ export function Loader() {
         <WordmarkIcon size={147} tone="light" className="h-auto w-[147px]" />
         <div className="mt-1 flex w-48 flex-col gap-1.5">
           {[0, 1, 2].map((i) => (
-            <span key={i} data-bar className="block h-px origin-left bg-lime/70" style={{ width: `${100 - i * 25}%` }} />
+            <span key={i} data-bar className="block h-px origin-left bg-cyan/70" style={{ width: `${100 - i * 25}%` }} />
           ))}
         </div>
-        <span className="font-sans text-xs tracking-[0.4em] text-cream/60 tabular-nums">{String(count).padStart(3, "0")}</span>
+        <span className="font-sans text-xs tracking-[0.4em] text-ice/60 tabular-nums">{String(count).padStart(3, "0")}</span>
       </div>
     </div>
   );

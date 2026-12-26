@@ -1,37 +1,65 @@
 @import "tailwindcss";
 
 /* ───────────────────────── ELIANO DESIGN TOKENS ─────────────────────────
-   Light palette (from brand reference): deep forest, olive, lime, cream, sky.
-   Dark palette: near-black forest, sage surfaces, luminous lime accent.   */
+   Bold modern tech: near-black navy, electronic blue, signal cyan & orange.
+   Section themes are applied at runtime by <ScrollTheme />; the initial
+   token set is the dark "inverse" palette because every page opens on a
+   dark hero. */
 @theme {
-  --color-forest: #122906; /* deep forest green (brand ink) */
-  --color-pine: #0a1407; /* near-black forest (dark mode bg) */
-  --color-lime: #b8d94a; /* brand accent */
-  --color-lime-soft: #c9e26b;
-  --color-olive: #4e6b15; /* accessible accent on light surfaces */
-  --color-fern: #6e9322;
-  --color-sage: #5a7050;
-  --color-cream: #f6f8ee; /* light mode paper */
-  --color-sky: #a8d8ea; /* supporting surface tint */
+  --color-ink: #05081c; /* deep navy / brand ink */
+  --color-ink-soft: #0b1233; /* raised dark surface */
+  --color-electric: #1747ff; /* electronic blue */
+  --color-electric-deep: #0a2bd6;
+  --color-cyan: #22e7ff; /* electric cyan */
+  --color-cyan-soft: #8bf4ff;
+  --color-orange: #ff5a1f; /* signal orange */
+  --color-orange-soft: #ff8a5c;
+  --color-ice: #edf5ff; /* primary text on dark */
+  --color-paper: #f4f7ff; /* light mode surface */
+  --color-frost: #e1f4ff; /* light supporting surface */
 
-  /* The ELIANO wordmark ships as vector SVG (see components/brand/Logo.tsx),
-     so headings use the bundled Sora typeface from @fontsource. */
+  /* Headings use Sora 800; body uses Inter; technical labels use mono. */
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  --radius-4xl: 2rem;
-  --radius-5xl: 2.75rem;
+  --radius-4xl: 1.5rem;
+  --radius-5xl: 2rem;
 
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Runtime theme variables — set by the inline mode script, then tweened by
-   <ScrollTheme /> as sections enter the viewport. Defaults: light / paper. */
+/* Runtime theme variables — set by ScrollTheme as sections enter the viewport. */
 :root {
-  --bg: #f6f8ee;
-  --fg: #122206;
-  --accent: #4e6b15;
-  color-scheme: light;
+  --bg: #05081c;
+  --fg: #edf5ff;
+  --accent: #22e7ff;
+  --electric: #1747ff;
+  --cyan: #22e7ff;
+  --orange: #ff5a1f;
+  --grad-a: #22e7ff;
+  --grad-b: #5aa2ff;
+  --grad-c: #ff8a45;
+  --grad-image: linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 48%, var(--grad-c) 100%);
+  color-scheme: dark;
+}
+
+/* Gradient word highlights: electric blue → cyan → orange on light sections
+   (interpolated in OKLCH along the longer hue arc so the blend stays vivid
+   instead of turning muddy), luminous cyan → blue → orange on dark. */
+html[data-theme="paper"],
+html[data-theme="sky"] {
+  --grad-a: #1747ff;
+  --grad-b: #22b8ff;
+  --grad-c: #ff5a1f;
+  --grad-image: linear-gradient(100deg, #1747ff 0%, #0a7dff 40%, #22c8ff 58%, #d94dff 70%, #ff5a1f 86%);
+}
+html[data-theme="inverse"],
+html[data-theme="accent"] {
+  --grad-a: #22e7ff;
+  --grad-b: #5aa2ff;
+  --grad-c: #ff8a45;
+  --grad-image: linear-gradient(100deg, var(--grad-a) 0%, var(--grad-b) 48%, var(--grad-c) 100%);
 }
 
 html {
@@ -51,8 +79,8 @@ body {
 }
 
 ::selection {
-  background: #b8d94a;
-  color: #122906;
+  background: #22e7ff;
+  color: #05081c;
 }
 
 :focus-visible {
@@ -64,16 +92,16 @@ body {
 /* ───────────────────────── UTILITIES ───────────────────────── */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
 }
 
 @utility eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -83,32 +111,42 @@ body {
 }
 
 @utility text-muted {
-  color: color-mix(in oklab, var(--fg) 64%, transparent);
+  color: color-mix(in oklab, var(--fg) 68%, transparent);
 }
 
 @utility text-faint {
-  color: color-mix(in oklab, var(--fg) 42%, transparent);
+  color: color-mix(in oklab, var(--fg) 46%, transparent);
 }
 
 @utility surface {
-  background: color-mix(in oklab, var(--fg) 4%, transparent);
-  border: 1px solid color-mix(in oklab, var(--fg) 10%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--fg) 5.5%, transparent) 0%,
+      color-mix(in oklab, var(--fg) 2%, transparent) 100%
+    );
+  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
 }
 
 @utility surface-strong {
-  background: color-mix(in oklab, var(--fg) 7%, transparent);
-  border: 1px solid color-mix(in oklab, var(--fg) 14%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--fg) 10%, transparent) 0%,
+      color-mix(in oklab, var(--fg) 4%, transparent) 100%
+    );
+  border: 1px solid color-mix(in oklab, var(--fg) 17%, transparent);
 }
 
 @utility hairline {
-  border-color: color-mix(in oklab, var(--fg) 12%, transparent);
+  border-color: color-mix(in oklab, var(--fg) 14%, transparent);
 }
 
 @utility glass {
-  background: color-mix(in oklab, var(--bg) 62%, transparent);
-  border: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: color-mix(in oklab, var(--bg) 68%, transparent);
+  border: 1px solid color-mix(in oklab, var(--fg) 14%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
 }
 
 @utility container-x {
@@ -122,10 +160,22 @@ body {
 }
 
 @utility accent-gradient-text {
-  background: linear-gradient(100deg, #dff09b 0%, #b8d94a 45%, #6e9322 100%);
+  background-image: var(--grad-image);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@utility tech-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--fg) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--fg) 8%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(color-mix(in oklab, var(--fg) 16%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 @utility grain {
@@ -135,10 +185,38 @@ body {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.035;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     mix-blend-mode: overlay;
   }
+}
+
+/* Electric-chrome display wordmark (hero H1 words are rendered inside SplitText spans). */
+.hero-brand [data-word] {
+  background-image: linear-gradient(180deg, #ffffff 8%, #d8ecff 42%, #7db4ff 78%, #2f6cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 26px 60px rgba(23, 71, 255, 0.38));
+}
+
+/* Duotone treatment for editorial imagery — maps any source photo onto the
+   electronic blue → cyan → orange palette while keeping its luminance. */
+.brand-duotone {
+  position: relative;
+  isolation: isolate;
+}
+.brand-duotone img {
+  filter: grayscale(1) contrast(1.08) brightness(0.96);
+}
+.brand-duotone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, #0b1f8f 0%, #1747ff 32%, #22e7ff 66%, #ff7a45 110%);
+  mix-blend-mode: color;
+  opacity: 0.92;
 }
 
 /* Animated underline for links */
@@ -174,22 +252,22 @@ body {
     box-shadow 0.6s var(--ease-premium);
 }
 .card-lift:hover {
-  transform: translateY(-6px);
-  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
-  box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--accent) 35%, transparent);
+  transform: translateY(-5px);
+  border-color: color-mix(in oklab, var(--accent) 65%, transparent);
+  box-shadow: 0 28px 70px -34px color-mix(in oklab, var(--accent) 65%, transparent);
 }
 
-/* Primary buttons stay legible on top of the lime CTA section */
+/* Primary buttons on the orange CTA moment invert to navy for contrast. */
 [data-theme="accent"] .btn-primary {
-  background: #122906;
-  color: #f6f8ee;
+  background: #05081c;
+  color: #edf5ff;
 }
 [data-theme="accent"] .btn-primary:hover {
-  background: #1c3a0a;
+  background: #101a4d;
 }
 [data-theme="accent"] .btn-primary-dot {
-  background: #b8d94a;
-  color: #122906;
+  background: #22e7ff;
+  color: #05081c;
 }
 
 /* Aurora atmosphere */
@@ -227,10 +305,10 @@ body {
 /* Prose for articles & legal pages */
 .prose-eliano h2 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   font-size: clamp(1.5rem, 2.4vw, 2rem);
-  line-height: 1.15;
+  line-height: 1.1;
   margin: 3rem 0 1rem;
 }
 .prose-eliano h3 {
@@ -240,7 +318,7 @@ body {
 }
 .prose-eliano p,
 .prose-eliano li {
-  color: color-mix(in oklab, var(--fg) 75%, transparent);
+  color: color-mix(in oklab, var(--fg) 76%, transparent);
   line-height: 1.8;
   font-size: 1.05rem;
 }
@@ -263,7 +341,7 @@ body {
   left: 0;
   top: 0.75em;
   width: 0.6rem;
-  height: 1px;
+  height: 2px;
   background: var(--accent);
 }
 .prose-eliano a {

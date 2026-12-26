@@ -44,7 +44,7 @@ export function Nav() {
     <>
       <a
         href="#main"
-        className="fixed top-3 left-3 z-[80] -translate-y-24 rounded-full bg-lime px-4 py-2 text-sm font-medium text-forest focus:translate-y-0"
+        className="fixed top-3 left-3 z-[80] -translate-y-24 rounded-lg bg-cyan px-4 py-2 text-sm font-semibold text-ink focus:translate-y-0"
       >
         Skip to content
       </a>
@@ -54,13 +54,17 @@ export function Nav() {
         <div className="container-x">
           <nav
             aria-label="Main"
-            className={`glass flex items-center justify-between gap-3 rounded-full py-1.5 pr-1.5 pl-4 transition-shadow duration-500 sm:py-2 sm:pr-2 sm:pl-5 ${scrolled ? "shadow-[0_20px_50px_-25px_rgba(0,0,0,0.55)]" : ""}`}
+            className={`glass relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl py-1.5 pr-1.5 pl-3.5 transition-shadow duration-500 sm:py-2 sm:pr-2 sm:pl-4 ${scrolled ? "shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]" : ""}`}
           >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan/70 to-transparent"
+            />
             <Link href="/" aria-label={`${site.name} home`} className="min-w-0 shrink-0">
               <Logo
-                size={26}
-                iconClass="h-[20px] w-auto min-[400px]:h-[23px]"
-                wordClass="h-auto w-[39px] min-[400px]:w-[45px]"
+                size={32}
+                iconClass="h-[24px] w-auto min-[400px]:h-[28px]"
+                wordClass="h-auto w-[58px] min-[400px]:w-[66px]"
               />
             </Link>
 
@@ -69,28 +73,28 @@ export function Nav() {
               {mainNav
                 .filter((item) => item.href !== "/contact")
                 .map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <li key={item.href} className="relative">
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`relative z-10 block rounded-full px-2.5 py-2 text-[0.8rem] font-medium whitespace-nowrap transition-colors xl:px-3.5 xl:text-[0.85rem] ${active ? "text-[color:var(--fg)]" : "text-muted hover:text-[color:var(--fg)]"}`}
-                    >
-                      {item.label}
-                    </Link>
-                    {active && (
-                      <motion.span
-                        layoutId="nav-active"
-                        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
-                        className="surface-strong absolute inset-0 rounded-full"
+                  const active = isActive(item.href);
+                  return (
+                    <li key={item.href} className="relative">
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`relative z-10 block rounded-lg px-2.5 py-2 font-mono text-[0.68rem] font-medium tracking-[0.08em] whitespace-nowrap uppercase transition-colors xl:px-3 xl:text-[0.72rem] ${active ? "text-[color:var(--fg)]" : "text-muted hover:text-[color:var(--fg)]"}`}
                       >
-                        <span className="absolute -bottom-[3px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[color:var(--accent)]" />
-                      </motion.span>
-                    )}
-                  </li>
-                );
-              })}
+                        {item.label}
+                      </Link>
+                      {active && (
+                        <motion.span
+                          layoutId="nav-active"
+                          transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                          className="surface-strong absolute inset-0 rounded-lg"
+                        >
+                          <span className="absolute -bottom-[1px] left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full bg-orange" />
+                        </motion.span>
+                      )}
+                    </li>
+                  );
+                })}
             </ul>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -103,7 +107,7 @@ export function Nav() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? "Close menu" : "Open menu"}
-                className="surface grid h-10 w-10 place-items-center rounded-full lg:hidden"
+                className="surface grid h-10 w-10 place-items-center rounded-xl lg:hidden"
               >
                 {open ? <X size={17} /> : <Menu size={17} />}
               </button>
@@ -123,9 +127,17 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: reduce ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-[55] overflow-y-auto bg-forest text-cream lg:hidden"
+            className="fixed inset-0 z-[55] overflow-y-auto bg-ink text-ice lg:hidden"
           >
-            <div className="container-x flex min-h-full flex-col pt-28 pb-10">
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="tech-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+              <div className="absolute -top-32 -right-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(23,71,255,0.55),transparent_65%)] blur-2xl" />
+              <div className="absolute -bottom-32 -left-24 h-[22rem] w-[22rem] rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.35),transparent_65%)] blur-2xl" />
+            </div>
+            <div className="container-x relative flex min-h-full flex-col pt-28 pb-10">
+              <p className="eyebrow mb-6 flex items-center gap-3 text-cyan">
+                <span className="h-px w-8 bg-orange" /> Menu // Index
+              </p>
               <ul className="space-y-1">
                 {mainNav.map((item, i) => (
                   <motion.li
@@ -136,16 +148,16 @@ export function Nav() {
                   >
                     <Link
                       href={item.href}
-                      className={`display flex items-baseline gap-4 py-2 text-[clamp(2.2rem,9vw,3.5rem)] ${isActive(item.href) ? "text-lime" : "text-cream hover:text-lime"}`}
+                      className={`display flex items-baseline gap-4 py-1.5 text-[clamp(2.3rem,9.5vw,3.8rem)] uppercase ${isActive(item.href) ? "text-cyan" : "text-ice hover:text-cyan"}`}
                     >
-                      <span className="font-sans text-xs font-medium tracking-widest text-cream/40">0{i + 1}</span>
+                      <span className="font-mono text-xs font-medium tracking-widest text-orange">0{i + 1}</span>
                       {item.label}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-col gap-6 pt-10 sm:flex-row sm:items-center sm:justify-between">
-                <a href={`mailto:${site.contact.email}`} className="u-link text-cream/70">
+              <div className="mt-auto flex flex-col gap-6 border-t border-ice/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <a href={`mailto:${site.contact.email}`} className="u-link font-mono text-sm text-ice/70">
                   {site.contact.email}
                 </a>
                 <Button href="/contact">Let&apos;s Talk</Button>

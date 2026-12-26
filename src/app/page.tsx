@@ -31,45 +31,55 @@ export default function HomePage() {
   return (
     <>
       {/* ─────────── HERO ─────────── */}
-      <section data-bg="inverse" className="grain relative flex min-h-[100svh] items-center overflow-hidden pt-32 pb-16">
+      <section data-bg="inverse" className="grain bg-ink relative flex min-h-[100svh] items-center overflow-hidden pt-36 pb-28 md:pt-40">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="aurora absolute top-[-20%] right-[-10%] h-[50rem] w-[50rem] rounded-full bg-[radial-gradient(circle,rgba(185,218,74,0.18),transparent_60%)]" />
-          <div className="aurora absolute bottom-[-30%] left-[-20%] h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(90,112,80,0.5),transparent_60%)] [animation-delay:-8s]" />
-          <div className="absolute inset-0 [background-image:radial-gradient(color-mix(in_oklab,var(--fg)_14%,transparent)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)] opacity-40" />
+          <div className="tech-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_72%)]" />
+          <div className="aurora absolute top-[-22%] right-[-12%] h-[54rem] w-[54rem] rounded-full bg-[radial-gradient(circle,rgba(23,71,255,0.55),transparent_62%)]" />
+          <div className="aurora absolute top-[16%] right-[18%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(34,231,255,0.22),transparent_62%)] [animation-delay:-6s]" />
+          <div className="aurora absolute bottom-[-28%] left-[-16%] h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.3),transparent_62%)] [animation-delay:-10s]" />
         </div>
 
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[58%]">
-          <div className="h-full w-full opacity-80 lg:opacity-100">
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[56%]">
+          <div className="absolute top-1/2 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.22),rgba(34,231,255,0.12)_45%,transparent_70%)] blur-2xl" />
+          <div className="h-full w-full opacity-75 lg:opacity-100">
             <HeroVisual />
           </div>
         </div>
-        {/* Cinematic scrim so the headline stays crisp over the sculpture. */}
+        {/* Cinematic scrim so the wordmark stays crisp over the sculpture. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#122906] from-5% via-[#122906]/80 via-45% to-transparent to-90% lg:from-[#122906]/90 lg:via-[#122906]/35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink from-6% via-ink/90 via-50% to-ink/25 lg:from-ink/95 lg:via-ink/55 lg:to-transparent"
         />
 
         <div className="container-x relative">
-          <Reveal variant="fade" delay={0.1}>
-            <p className="eyebrow mb-8 flex items-center gap-3">
-              <span className="h-px w-8 bg-[color:var(--accent)]" />
-              Software Development Studio
-            </p>
+          <Reveal variant="fade" delay={0.08}>
+            <div className="mb-7 flex flex-wrap items-center gap-3">
+              <p className="eyebrow flex items-center gap-3">
+                <span className="h-2 w-2 rotate-45 bg-orange" />
+                Software Development Studio
+              </p>
+              <span className="hidden h-px w-14 bg-ice/20 sm:block" />
+              <span className="text-faint font-mono text-[0.68rem] tracking-[0.18em] uppercase">Design × Engineering</span>
+            </div>
           </Reveal>
           <SplitText
             as="h1"
             trigger="load"
-            delay={0.2}
-            text={"Digital Experiences.\nEngineered for\nWhat's Next."}
-            highlight={["Next."]}
-            className="display max-w-5xl text-[clamp(3rem,8.6vw,8.25rem)]"
+            delay={0.16}
+            text="ELIANO"
+            className="display hero-brand text-[clamp(4.75rem,15vw,11.5rem)] leading-[0.82] tracking-[-0.06em]"
           />
-          <Reveal delay={0.6}>
-            <p className="text-muted mt-8 max-w-xl text-lg leading-relaxed md:text-xl">
+          <Reveal delay={0.36}>
+            <p className="display mt-6 max-w-4xl text-[clamp(1.55rem,3.4vw,3rem)] leading-[1.05] tracking-[-0.035em]">
+              Digital experiences. <span className="accent-gradient-text">Engineered for what&apos;s next.</span>
+            </p>
+          </Reveal>
+          <Reveal delay={0.52}>
+            <p className="text-muted mt-7 max-w-xl text-lg leading-relaxed md:text-xl">
               We design and develop powerful digital products, intelligent systems, and software solutions that help businesses evolve.
             </p>
           </Reveal>
-          <Reveal delay={0.75} className="mt-10 flex flex-wrap gap-3">
+          <Reveal delay={0.66} className="mt-9 flex flex-wrap gap-3">
             <Button href="/contact">Start a Project</Button>
             <Button href="/work" variant="ghost">
               Explore Our Work
@@ -77,11 +87,17 @@ export default function HomePage() {
           </Reveal>
         </div>
 
-        <div className="container-x pointer-events-none absolute inset-x-0 bottom-8 hidden items-end justify-between md:flex">
-          <span className="text-faint flex items-center gap-3 text-xs tracking-[0.25em] uppercase">
-            <ArrowDown size={14} className="animate-bounce text-accent" /> Scroll to explore
+        <div className="container-x pointer-events-none absolute inset-x-0 bottom-7 hidden items-center justify-between md:flex">
+          <span className="flex items-center gap-3 font-mono text-[0.68rem] tracking-[0.25em] text-ice/55 uppercase">
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-ice/15 bg-ice/5 text-cyan">
+              <ArrowDown size={14} className="animate-bounce" />
+            </span>
+            Scroll to explore
           </span>
-          <span className="text-faint text-xs tracking-[0.25em] uppercase">Web · Mobile · Systems · Integrations</span>
+          <span className="font-mono text-[0.68rem] tracking-[0.25em] text-ice/45 uppercase">
+            Web <span className="text-orange">·</span> Mobile <span className="text-orange">·</span> Systems <span className="text-orange">·</span>{" "}
+            Integrations
+          </span>
         </div>
       </section>
 

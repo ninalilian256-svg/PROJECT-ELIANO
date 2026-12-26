@@ -29,7 +29,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
             ))}
           </ul>
         </div>
-        <span className="surface grid h-14 w-14 shrink-0 place-items-center rounded-full transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-lime group-hover:text-forest">
+        <span className="surface grid h-14 w-14 shrink-0 place-items-center rounded-full transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-cyan group-hover:text-ink">
           <ArrowUpRight size={20} />
           <span className="sr-only">View Project</span>
         </span>

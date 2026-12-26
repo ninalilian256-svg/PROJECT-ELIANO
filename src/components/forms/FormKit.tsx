@@ -67,7 +67,7 @@ export function Select({
       onChange={(e) => onChange(e.target.value)}
       aria-invalid={invalid || undefined}
       aria-describedby={invalid ? `${name}-error` : undefined}
-      className={`${base} cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23B8D94A%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[position:right_1.25rem_center] bg-no-repeat [&>option]:bg-[#122906] [&>option]:text-[#F6F8EE]`}
+      className={`${base} cursor-pointer appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2322E7FF%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[position:right_1.25rem_center] bg-no-repeat [&>option]:bg-ink [&>option]:text-[#EDF5FF]`}
     >
       <option value="">Select…</option>
       {options.map((o) => (
@@ -115,7 +115,7 @@ export function Chips({
             aria-checked={on}
             key={o}
             onClick={() => onChange(o)}
-            className={`rounded-full px-4 py-2.5 text-sm transition-colors ${on ? "bg-lime text-forest" : `surface hover:border-[color:var(--accent)] ${invalid ? "!border-[#e5484d]/60" : ""}`}`}
+            className={`rounded-full px-4 py-2.5 text-sm transition-colors ${on ? "bg-cyan text-ink" : `surface hover:border-[color:var(--accent)] ${invalid ? "!border-[#e5484d]/60" : ""}`}`}
           >
             {o}
           </button>

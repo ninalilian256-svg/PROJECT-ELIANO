@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#122906"/>
-  <path fill="#B8D94A" transform="translate(12 14.05) scale(0.5882)" d="M0 0h17v17H0zM9 17h8v4H9zM0 21h17v18H0zM9 39h8v4H9zM0 43h17v18H0zM17 52h4v9h-4zM21 0h27v17H21zM21 21h27v18H21zM21 43h27v18H21zM48 0h4v8h-4zM52 0h16v17H52zM52 17h8v4h-8zM52 21h16v18H52zM52 39h8v4h-8zM52 43h16v18H52z"/>
+  <defs>
+    <linearGradient id="eliano-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8BF4FF"/>
+      <stop offset="0.5" stop-color="#22E7FF"/>
+      <stop offset="1" stop-color="#1747FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#05081C"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#22E7FF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path fill="url(#eliano-mark)" transform="translate(12 14.05) scale(0.5882)" d="M0 0h17v17H0zM9 17h8v4H9zM0 21h17v18H0zM9 39h8v4H9zM0 43h17v18H0zM17 52h4v9h-4zM21 0h27v17H21zM21 21h27v18H21zM21 43h27v18H21zM48 0h4v8h-4zM52 0h16v17H52zM52 17h8v4h-8zM52 21h16v18H52zM52 39h8v4h-8zM52 43h16v18H52z"/>
 </svg>

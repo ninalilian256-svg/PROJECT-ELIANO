@@ -18,7 +18,7 @@ export function DeviceMockup({ project, compact = false }: { project: Project; c
         style={{ background: `radial-gradient(circle at 80% 10%, ${accent}33, transparent 55%)` }}
       />
       {/* Desktop */}
-      <div className="absolute top-[12%] left-[7%] w-[74%] overflow-hidden rounded-xl border border-white/10 bg-[#122906]/90 shadow-2xl shadow-black/50 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-2">
+      <div className="absolute top-[12%] left-[7%] w-[74%] overflow-hidden rounded-xl border border-white/10 bg-ink/90 shadow-2xl shadow-black/50 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-2">
         <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
           <span className="h-2 w-2 rounded-full bg-white/20" />
           <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -56,7 +56,7 @@ export function DeviceMockup({ project, compact = false }: { project: Project; c
         </div>
       </div>
       {/* Phone */}
-      <div className="absolute right-[6%] bottom-[8%] w-[22%] overflow-hidden rounded-[1.1rem] border border-white/15 bg-[#122906] p-1.5 shadow-2xl shadow-black/60 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-4">
+      <div className="absolute right-[6%] bottom-[8%] w-[22%] overflow-hidden rounded-[1.1rem] border border-white/15 bg-ink p-1.5 shadow-2xl shadow-black/60 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-4">
         <div className="space-y-1.5 rounded-[0.8rem] bg-white/[0.04] p-2">
           <span className="mx-auto mb-2 block h-1 w-1/3 rounded-full bg-white/20" />
           <span className="block aspect-square w-full rounded-lg" style={{ background: `linear-gradient(135deg, ${accent}, ${from})` }} />

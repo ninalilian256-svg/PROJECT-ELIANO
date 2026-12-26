@@ -6,12 +6,12 @@ import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ------------------------------------------------------------------ */
-/*  Geometry — the brand mark extruded into a solid gold sculpture     */
+/*  Geometry — the brand mark extruded into a solid electric sculpture */
 /* ------------------------------------------------------------------ */
 
 const UNIT = 0.062; // world units per mark unit → 4.2 × 3.8 overall
 const DEPTH = 0.6; // extrusion depth in world units
-const GOLD = "#f6ca5f";
+const ELECTRIC = "#2150ff"; // electronic-blue anodised metal
 
 type Point = readonly [number, number];
 
@@ -98,9 +98,9 @@ function buildMarkGeometry() {
 /* ------------------------------------------------------------------ */
 
 /**
- * Gold mark + two thin orbit rings. The group follows the pointer with a
- * frame-rate-independent ease, sways gently on its own, and tilts / rises
- * as the page scrolls.
+ * Electric-blue mark orbited by a cyan ring and an orange ring. The group
+ * follows the pointer with a frame-rate-independent ease, sways gently on
+ * its own, and tilts / rises as the page scrolls.
  */
 function Sculpture() {
   const group = useRef<THREE.Group>(null);
@@ -162,32 +162,38 @@ function Sculpture() {
     <group ref={group}>
       <mesh geometry={geometry} position={[0, 0, -DEPTH / 2]}>
         <meshPhysicalMaterial
-          color={GOLD}
-          metalness={1}
-          roughness={0.24}
-          clearcoat={0.4}
-          clearcoatRoughness={0.25}
-          envMapIntensity={1.35}
+          color={ELECTRIC}
+          metalness={0.96}
+          roughness={0.2}
+          clearcoat={0.7}
+          clearcoatRoughness={0.16}
+          envMapIntensity={1.45}
         />
       </mesh>
 
+      {/* Cyan orbit */}
       <mesh ref={ringA}>
-        <torusGeometry args={[2.72, 0.022, 16, 160]} />
+        <torusGeometry args={[2.72, 0.024, 16, 160]} />
         <meshStandardMaterial
-          color="#d5a044"
-          metalness={1}
-          roughness={0.24}
-          envMapIntensity={1.1}
+          color="#22e7ff"
+          emissive="#0e7fa8"
+          emissiveIntensity={0.55}
+          metalness={0.85}
+          roughness={0.2}
+          envMapIntensity={1.2}
         />
       </mesh>
 
+      {/* Orange orbit */}
       <mesh ref={ringB}>
-        <torusGeometry args={[2.36, 0.012, 12, 140]} />
+        <torusGeometry args={[2.36, 0.016, 12, 140]} />
         <meshStandardMaterial
-          color="#a87c2c"
-          metalness={1}
-          roughness={0.3}
-          envMapIntensity={1}
+          color="#ff6a2b"
+          emissive="#c23405"
+          emissiveIntensity={0.5}
+          metalness={0.8}
+          roughness={0.26}
+          envMapIntensity={1.1}
         />
       </mesh>
     </group>
@@ -202,19 +208,20 @@ function Sculpture() {
 function Scene() {
   return (
     <>
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[3, 4, 9]} intensity={1.9} color="#fff1cf" />
-      <directionalLight position={[-6, -3, 5]} intensity={0.4} color="#b8d94a" />
+      <ambientLight intensity={0.45} color="#bcd4ff" />
+      <directionalLight position={[3, 4, 9]} intensity={1.9} color="#e8f2ff" />
+      <directionalLight position={[-6, -3, 5]} intensity={0.7} color="#22e7ff" />
+      <directionalLight position={[6, 3, 4]} intensity={0.8} color="#ff7a45" />
 
       <Suspense fallback={null}>
         <Environment resolution={256} frames={1}>
-          <color attach="background" args={["#120c04"]} />
-          {/* Broad warm softbox in front (camera side) — this is what the
-              flat faces of the mark reflect, so it decides the gold tone. */}
+          <color attach="background" args={["#030718"]} />
+          {/* Broad cool softbox in front (camera side) — this is what the
+              flat faces of the mark reflect, so it decides the electric-blue tone. */}
           <Lightformer
             form="rect"
-            intensity={1.45}
-            color="#ffe9b8"
+            intensity={1.7}
+            color="#bcdcff"
             position={[0, 1.2, 8]}
             scale={[12, 7, 1]}
             target={[0, 0, 0]}
@@ -222,44 +229,44 @@ function Scene() {
           {/* Bright ceiling — lights up the top bevels */}
           <Lightformer
             form="rect"
-            intensity={2.2}
+            intensity={2.4}
             color="#ffffff"
             position={[0, 6, 2]}
             rotation-x={Math.PI / 2}
             scale={[12, 5, 1]}
           />
-          {/* Tall warm strip, front-left — crisp specular edges */}
+          {/* Tall cyan strip, front-left — crisp specular edges */}
           <Lightformer
             form="rect"
-            intensity={3.6}
-            color="#fff6dd"
+            intensity={4.2}
+            color="#22e7ff"
             position={[-5.5, 0, 6]}
             scale={[1.6, 10, 1]}
             target={[0, 0, 0]}
           />
-          {/* Lime-tinted strip, front-right — ties reflections to the palette */}
+          {/* Orange strip, front-right — signal-orange rim reflections */}
           <Lightformer
             form="rect"
-            intensity={2.2}
-            color="#dff09a"
+            intensity={3.2}
+            color="#ff7a3d"
             position={[5.5, 0, 6]}
-            scale={[1.1, 9, 1]}
+            scale={[1.2, 9, 1]}
             target={[0, 0, 0]}
           />
           {/* Narrow hot highlight for a moving specular streak */}
           <Lightformer
             form="rect"
             intensity={4.5}
-            color="#ffffff"
+            color="#eaf8ff"
             position={[1.5, 4.2, 7]}
             scale={[0.5, 6, 1]}
             target={[0, 0, 0]}
           />
-          {/* Amber bounce from below */}
+          {/* Electronic-blue bounce from below */}
           <Lightformer
             form="rect"
-            intensity={1.2}
-            color="#d9942f"
+            intensity={1.8}
+            color="#1747ff"
             position={[0, -5.5, 4]}
             scale={[10, 3, 1]}
             target={[0, 0, 0]}

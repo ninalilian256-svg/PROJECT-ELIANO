@@ -4,7 +4,7 @@ import { gsap, MOTION_OK } from "@/lib/gsap";
 
 type Step = { n: string; title: string; text: string; deliverables?: string[]; collaboration?: string };
 
-/** Vertical timeline with a scroll-linked lime progress line and step activation. */
+/** Vertical timeline with a scroll-linked accent progress line and step activation. */
 export function ProcessTimeline({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLDivElement>(null);
 

@@ -11,7 +11,11 @@ export function ServiceCard({ service, useHomeTitle }: { service: Service; useHo
     >
       <div
         aria-hidden
-        className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(185,218,74,0.25),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+        className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(23,71,255,0.32),transparent_68%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+      />
+      <div
+        aria-hidden
+        className="absolute -bottom-28 -left-20 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(255,90,31,0.2),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
       />
       <div className="flex items-start justify-between">
         <span className="grid h-14 w-14 place-items-center rounded-2xl border border-[color:var(--accent)]/40 text-accent transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110">

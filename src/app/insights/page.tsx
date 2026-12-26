@@ -36,7 +36,7 @@ export default function InsightsPage() {
           <p className="eyebrow mb-8">Featured article</p>
           <Reveal variant="clip">
             <Link href={`/insights/${featured.slug}`} className="group surface grid overflow-hidden rounded-[2.5rem] lg:grid-cols-2">
-              <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto">
+              <div className="brand-duotone relative aspect-[16/10] overflow-hidden lg:aspect-auto">
                 <Image src={featured.image} alt="" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
               </div>
               <div className="flex flex-col justify-center p-8 md:p-14">

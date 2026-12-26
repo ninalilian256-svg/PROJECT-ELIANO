@@ -17,9 +17,9 @@ type Tone = "auto" | "light" | "dark";
 
 const toneColors = (tone: Tone) =>
   tone === "light"
-    ? { mark: "#F6F8EE", text: "#F6F8EE" }
+    ? { mark: "#F4F7FF", text: "#F4F7FF" }
     : tone === "dark"
-      ? { mark: "#122906", text: "#122906" }
+      ? { mark: "#05081C", text: "#05081C" }
       : { mark: "var(--fg)", text: "var(--fg)" };
 
 const MARK_RATIO = 61 / 68;
