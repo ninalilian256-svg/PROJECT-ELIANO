@@ -42,8 +42,16 @@ export const viewport: Viewport = {
 };
 
 /** Sets the display mode before first paint. Every page opens on a dark hero,
- *  so the unified :root tokens match that first section until ScrollTheme runs. */
-const modeScript = `(function(){try{var m=localStorage.getItem("eliano-mode");if(m!=="dark"&&m!=="light"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;}catch(e){}})();`;
+ *  so the unified :root tokens match that first section until ScrollTheme runs.
+ *
+ *  It also sweeps host-injected nodes out of <head> first. Netlify Edge adds a
+ *  promotional HTML comment (and a newline) to <head> on every response, and
+ *  React 19 hydrates the whole document — that stray node triggers error #418
+ *  and forces a full client re-render on every page. There is no setting to
+ *  disable the injection, so we remove comment nodes and whitespace-only text
+ *  nodes that are direct children of <head> before the React chunks load. Our
+ *  own build emits neither there, so on other hosts this is a no-op. */
+const modeScript = `(function(){try{var h=document.head;if(h){for(var i=h.childNodes.length-1;i>=0;i--){var n=h.childNodes[i];if(n.nodeType===8||(n.nodeType===3&&!n.data.trim()))h.removeChild(n);}}}catch(e){}try{var m=localStorage.getItem("eliano-mode");if(m!=="dark"&&m!=="light"){m=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;}catch(e){}})();`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",
