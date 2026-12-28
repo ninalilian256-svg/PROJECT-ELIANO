@@ -42,6 +42,7 @@ export const mainNav = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
+  { label: "Starter Kits", href: "/starter-kits" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -58,6 +59,7 @@ export const footerNav = {
     { label: "Solutions", href: "/solutions" },
     { label: "Industries", href: "/industries" },
     { label: "Our Work", href: "/work" },
+    { label: "Starter Kits", href: "/starter-kits" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

@@ -8,7 +8,7 @@ import { posts } from "@/content/posts";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
   const now = new Date();
-  const staticPaths = ["", "/about", "/services", "/solutions", "/industries", "/work", "/process", "/technology", "/insights", "/contact", "/faq", "/careers", "/privacy", "/cookies", "/terms"];
+  const staticPaths = ["", "/about", "/services", "/solutions", "/industries", "/work", "/process", "/technology", "/starter-kits", "/insights", "/contact", "/faq", "/careers", "/privacy", "/cookies", "/terms"];
   return [
     ...staticPaths.map((p) => ({ url: `${base}${p}`, lastModified: now, priority: p === "" ? 1 : 0.7 })),
     ...services.map((s) => ({ url: `${base}/services/${s.slug}`, lastModified: now, priority: 0.8 })),

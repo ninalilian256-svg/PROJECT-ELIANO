@@ -35,6 +35,8 @@ yarn-error.log*
 # local artifacts (design previews, source archives)
 /preview/
 *.zip
+# ...except the starter kit downloads served from public/
+!public/templates/*.zip
 
 # drizzle
 /drizzle/meta

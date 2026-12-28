@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { useRef, type MouseEvent, type ReactNode } from "react";
 
 type Variant = "primary" | "ghost" | "dark";
@@ -27,6 +27,8 @@ export function Button({
   onClick,
   className = "",
   external,
+  download,
+  icon = "arrow",
   size = "md",
 }: {
   href?: string;
@@ -37,6 +39,8 @@ export function Button({
   onClick?: () => void;
   className?: string;
   external?: boolean;
+  download?: string | boolean;
+  icon?: "arrow" | "download";
   size?: "md" | "sm";
 }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -62,7 +66,7 @@ export function Button({
       <span
         className={`arrow-nudge grid place-items-center rounded-lg ${size === "sm" ? "h-7 w-7" : "h-9 w-9"} ${dot[variant]}`}
       >
-        <ArrowUpRight size={size === "sm" ? 14 : 17} />
+        {icon === "download" ? <Download size={size === "sm" ? 14 : 17} /> : <ArrowUpRight size={size === "sm" ? 14 : 17} />}
       </span>
     </span>
   );
@@ -74,6 +78,12 @@ export function Button({
   };
 
   if (href) {
+    if (download !== undefined)
+      return (
+        <a href={href} download={download} {...common}>
+          {inner}
+        </a>
+      );
     if (external)
       return (
         <a href={href} target="_blank" rel="noopener noreferrer" {...common}>
