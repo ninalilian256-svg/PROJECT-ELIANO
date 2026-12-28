@@ -163,13 +163,34 @@ export default function AboutPage() {
         <div className="container-x">
           <SectionHeading eyebrow="Team" title={"The people\nbehind ELIANO."} highlight={["ELIANO."]} />
           {team.length ? (
-            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {team.map((m) => (
-                <div key={m.name} className="surface rounded-[2rem] p-6">
-                  <p className="font-semibold">{m.name}</p>
-                  <p className="text-accent text-sm">{m.role}</p>
-                  <p className="text-muted mt-3 text-sm">{m.bio}</p>
-                </div>
+            <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {team.map((m, i) => (
+                <article key={m.name} className="card-lift surface group overflow-hidden rounded-[2rem]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(circle_at_28%_12%,rgba(23,71,255,0.6),transparent_58%),radial-gradient(circle_at_88%_82%,rgba(255,90,31,0.3),transparent_55%),linear-gradient(160deg,#0b1233,#05081c)]">
+                    {m.image ? (
+                      <Image
+                        src={m.image}
+                        alt={`Portrait of ${m.name}`}
+                        fill
+                        sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                        className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="grid h-full place-items-center">
+                        <span className="display text-6xl text-ice/20">{m.name.slice(0, 1)}</span>
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(5,8,28,0.72),transparent_45%)]" />
+                    <span className="absolute top-4 left-4 rounded-full border border-white/15 bg-ink/55 px-3 py-1 font-mono text-[0.65rem] tracking-[0.2em] text-cyan uppercase backdrop-blur-md">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div className="p-6 md:p-7">
+                    <p className="display text-2xl">{m.name}</p>
+                    <p className="text-accent mt-1.5 font-mono text-[0.68rem] font-medium tracking-[0.14em] uppercase">{m.role}</p>
+                    {m.bio && <p className="text-muted mt-4 text-sm leading-relaxed">{m.bio}</p>}
+                  </div>
+                </article>
               ))}
             </div>
           ) : (

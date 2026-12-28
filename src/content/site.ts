@@ -95,8 +95,12 @@ export const testimonials = [
   },
 ];
 
-/** Team — intentionally empty until real profiles are approved. */
-export const team: { name: string; role: string; bio: string; image?: string }[] = [];
+/** Team members. Add a bio once approved copy is available. */
+export const team: { name: string; role: string; bio?: string; image?: string }[] = [
+  { name: "Lilian", role: "President of the Team", image: "/images/team/lilian.webp" },
+  { name: "Ellah", role: "Coordinator & Engineer", image: "/images/team/ellah.webp" },
+  { name: "Innocent", role: "Engineer & Designer", image: "/images/team/innocent.webp" },
+];
 
 export const values = [
   {
